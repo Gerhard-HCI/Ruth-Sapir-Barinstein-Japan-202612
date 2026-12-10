@@ -448,7 +448,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v3</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -540,7 +540,7 @@
            CANVAS · Confirmation · Diet tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v2',
+  version: 'v3',
   tripTitle: 'Tokyo & Kyoto in December',
   client: 'Ruth Sapir-Barinstein',
   startDate: '2026-12-17',
@@ -554,13 +554,14 @@ var CONFIG = {
   /* Key people — header chips and day pills (guides, drivers), not restaurants.
      tel:null → the contact button routes via Gerhard on WhatsApp */
   people: {
-    ryan: { display:'Ryan-san', chip:'🧭 Ryan-san · Your private guide', role:'Private guide · Tokyo & Kyoto', icon:'🧭', tel:null,
+    ryan: { display:'Ryan-san', fullName:'Ryan Mineo Durning', chip:'🧭 Ryan Durning · Your guide', role:'Your private guide · Tokyo & Kyoto', icon:'🧭', tel:null,
+      intro:'Ryan-san is your guide for the trip. He leads every touring day in Tokyo and Kyoto, shapes each one around the four of you, and takes care of the day’s logistics: transport, timings and the reservations he has arranged.',
       bio:[
-        'Born in Nara and raised in Kyoto, Ryan-san has spent his life in Japan’s cultural heartland. He has led more than 800 private tours as a full-time guide, and plans each day around the people he is guiding: culture, history, food and the lesser-known corners of the city.',
-        'He tells a city through stories rather than dates. His father studied cultural anthropology and his mother trained in Nihon Buyo, traditional Japanese dance. Educated in Japan with around five years in the United States, he moves easily between the two cultures.',
-        'Before guiding he sold Japanese knives, worked as an artisanal pizza chef and designed jewellery, which shows in his eye for food, design and craftsmanship.'
+        'Born in Nara and raised in Kyoto, Ryan-san has spent his life in Japan’s cultural heartland. A full-time private guide, he has led more than 800 tours for international guests, building each day around culture, history, food and the lesser-known corners of the city.',
+        'He brings Japan to life through stories rather than dates. His father, a French-Irish American, studied cultural anthropology; his mother, of Japanese and Swiss heritage, trained in Nihon Buyo, traditional Japanese dance. Schooled in Japan and then at university in the United States, he moves easily between both cultures.',
+        'Before guiding he was, among other things, a knife sales specialist, an actor, an artisanal pizza chef and a jewellery designer, which shows in his eye for food, design and craftsmanship. Easygoing and approachable, he cares above all that each day feels meaningful and enjoyable.'
       ],
-      tags:['800+ private tours','Raised in Kyoto','Bilingual','Food & craft'] }
+      tags:['800+ private tours','Raised in Kyoto','Japanese & English','Storytelling','Food, design & craft'] }
   },
   /* FX defaults (offline). JPY per 1 unit. USD from planning canvas (JPYUSD 0.00620524). */
   fx: { USD:161.15, EUR:175.30, GBP:202.90 },
@@ -1061,12 +1062,23 @@ function hotelBar(day){
     +'<div class="hb-links">'+(JA_DIR[ho.q]?'<button type="button" class="hb-link" onclick="showTaxi(\''+qEsc+'\')" aria-label="Show the taxi driver">🚕</button>':'')
     +'<a class="hb-link" href="'+gm(ho.q,ho.mapsLink)+'" target="_blank" rel="noopener">📍 Map</a></div></div>';
 }
-function personBar(key){
+function personBar(key,open){
   var p=CONFIG.people[key];if(!p)return'';
   var btn=p.tel?'<a class="pb-btn" href="tel:'+esc(p.tel)+'">📞 Call</a>'
     :'<a class="pb-btn" href="https://wa.me/'+CONFIG.contacts.gerhard.wa+'" target="_blank" rel="noopener">💬 Via Gerhard</a>';
   return '<div class="people-bar"><div style="font-size:16px">'+(p.icon||'🧭')+'</div><div style="flex:1;min-width:0"><div class="pb-name">'+esc(p.display)+'</div><div class="pb-role">'+esc(p.role)+'</div></div>'+btn+'</div>'
-    +(p.bio&&p.bio.length?'<details class="pb-more"><summary>▸ About '+esc(p.display)+'</summary>'+p.bio.map(function(t){return '<div class="pb-bio">'+esc(t)+'</div>';}).join('')+(p.tags&&p.tags.length?'<div class="pb-tags">'+p.tags.map(function(t){return '<span class="pb-tag">'+esc(t)+'</span>';}).join('')+'</div>':'')+'</details>':'');
+    +(p.bio&&p.bio.length?'<details class="pb-more"'+(open?' open':'')+'><summary>▸ About '+esc(p.display)+'</summary>'+p.bio.map(function(t){return '<div class="pb-bio">'+esc(t)+'</div>';}).join('')+(p.tags&&p.tags.length?'<div class="pb-tags">'+p.tags.map(function(t){return '<span class="pb-tag">'+esc(t)+'</span>';}).join('')+'</div>':'')+'</details>':'');
+}
+
+/* ══════════════ YOUR GUIDE ══════════════ */
+function guideCard(){
+  var p=CONFIG.people.ryan;if(!p)return'';
+  var ds=DAYS.filter(function(d){return (d.people||[]).indexOf('ryan')>=0;});
+  var when=ds.map(function(d){return fmtDate(d.date,{weekday:'short'})+' '+fmtDate(d.date,{day:'numeric'});}).join(' · ');
+  return '<div class="util-card" style="padding:16px 16px 6px"><div class="util-card-title" style="margin-bottom:4px">'+esc(p.fullName)+'</div>'
+    +'<p class="util-p" style="margin-bottom:10px">'+esc(p.intro)+'</p>'
+    +'<p class="util-p" style="margin-bottom:12px"><strong>With you on</strong> '+esc(when)+' December</p>'
+    +personBar('ryan',true)+'</div>';
 }
 
 /* ══════════════ RENDER: ITINERARY ══════════════ */
@@ -1110,13 +1122,14 @@ function renderItinerary(){
     +'<div class="banner-dates">17 – 24 December 2026 · Four Guests · '+nights+' Nights</div>'
     +'<div class="banner-chips">'+chips.map(function(c,i){return '<span class="banner-chip'+(i===chips.length-1?' rose':'')+'">'+esc(c)+'</span>';}).join('')+'</div></div>'
     +'<div class="section-label"><span class="sec-num">1</span>At a glance</div>'+overview()
-    +'<div class="section-label"><span class="sec-num">2</span>Your hotels</div>'+routeSummary()
+    +'<div class="section-label"><span class="sec-num">2</span>Your guide</div>'+guideCard()
+    +'<div class="section-label"><span class="sec-num">3</span>Your hotels</div>'+routeSummary()
     +'<div class="booking-legend">'
     +'<span class="bl-item"><span class="bl-dot confirmed"></span>Confirmed</span>'
     +'<span class="bl-item"><span class="bl-dot ryan"></span>Arranged by Ryan-san</span>'
     +'<span class="bl-item"><span class="bl-dot self-booked"></span>Self-booked</span>'
     +'<span class="bl-item"><span class="bl-dot pending"></span>Open / at leisure</span>'
-    +'</div><div class="section-label"><span class="sec-num">3</span>Daily Itinerary</div>';
+    +'</div><div class="section-label"><span class="sec-num">4</span>Daily Itinerary</div>';
 
   var anyToday=DAYS.some(function(d){return d.date===today;});
   DAYS.forEach(function(day,idx){
@@ -1474,6 +1487,7 @@ function renderEmergency(){
     +crow('🌿','ci-n','Tomoko-san · Happy Camper',esc(T.role),'tel:'+T.tel,'cn','📞 Call')
     +crow('🌿','ci-n','Tomoko-san · WhatsApp','+81 90 6158 9006','https://wa.me/'+T.wa,'cw','💬 WhatsApp',true)
     +crow('🌿','ci-n','Gerhard · Happy Camper','WhatsApp · +81 80 6989 2107','https://wa.me/'+G.wa,'cw','💬 WhatsApp',true)
+    +crow('🧭','ci-p','Ryan Durning · your guide','Reach Ryan-san through Gerhard','https://wa.me/'+G.wa,'cw','💬 Via Gerhard',true)
     +'</div>'
     +'<div class="section-label"><span class="sec-num">3</span>Hotels</div><div class="contact-card">'+hotels+'</div>'
     +'<div class="section-label"><span class="sec-num">4</span>Medical</div><div class="contact-card">'+med+'</div>'
