@@ -448,7 +448,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v4</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v5</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -468,6 +468,7 @@
   <nav class="tab-nav" aria-label="Sections">
     <button class="tab-btn active" data-tab="itinerary">Itinerary</button>
     <button class="tab-btn" data-tab="tables">Tables</button>
+    <button class="tab-btn" data-tab="wishlist">Wish List</button>
     <button class="tab-btn" data-tab="dining">Dining Etiquette</button>
     <button class="tab-btn" data-tab="discover">Discover</button>
     <button class="tab-btn" data-tab="utilities">Utilities</button>
@@ -479,6 +480,7 @@
 <main id="main-content" style="background-color:#FAF8F4">
   <section id="tab-itinerary" class="tab-panel active" aria-label="Itinerary" style="background-color:#FAF8F4"></section>
   <section id="tab-tables"    class="tab-panel" aria-label="Reservations" style="background-color:#FAF8F4"></section>
+  <section id="tab-wishlist"  class="tab-panel" aria-label="Wish list" style="background-color:#FAF8F4"></section>
   <section id="tab-dining"    class="tab-panel" aria-label="Dining etiquette" style="background-color:#FAF8F4"></section>
   <section id="tab-discover"  class="tab-panel" aria-label="Discover" style="background-color:#FAF8F4"></section>
   <section id="tab-utilities" class="tab-panel" aria-label="Utilities" style="background-color:#FAF8F4"></section>
@@ -540,7 +542,7 @@
            CANVAS · Confirmation · Diet tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v4',
+  version: 'v5',
   tripTitle: 'Tokyo & Kyoto in December',
   client: 'Ruth Sapir-Barinstein',
   startDate: '2026-12-17',
@@ -651,6 +653,9 @@ var DAYS = [
         title:'Tokyo Skytree', sub:RYAN,
         q:'Tokyo Skytree', addr:'1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045',
         notes:'At 634 metres, Japan’s tallest structure. A glass-walled spiral ramp climbs the upper Tembo Galleria at 450 metres, and on a clear December morning Mount Fuji often stands on the western horizon. Opens at 09:00 at weekends; earlier is clearer and quieter.' },
+      { time:'Lunch', type:'restaurant', badge:'Being planned', status:'pending',
+        title:'Lunch · being planned', sub:'Yakitori à la carte, on the 19th or the 20th',
+        notes:'As you asked, Tomoko-san is planning a relaxed à la carte yakitori lunch on one of these two days, timed around Ryan-san’s route; on the other day, a quick stop for one of Tokyo’s famous wagyu sando. Details to follow on WhatsApp.' },
       { time:'Afternoon', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Harajuku, Omotesando & Shibuya', sub:RYAN,
         q:'Omotesando Hills', addr:'4-12-10 Jingumae, Shibuya-ku, Tokyo 150-0001',
@@ -658,11 +663,11 @@ var DAYS = [
         opts:[['Takeshita Street','Harajuku street fashion and sweets','Takeshita Street'],
               ['Omotesando Hills','Tadao Ando’s spiral arcade','Omotesando Hills'],
               ['Shibuya Scramble Crossing','Best at dusk, ideally from above','Shibuya Scramble Crossing']] },
-      { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+      { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Ukai-tei Omotesando', sub:'Dinner · Teppanyaki · Omotesando',
-        facts:['Wagyu teppanyaki','4 covers','20:00'],
+        facts:['Wagyu teppanyaki','Christmas set menu','4 covers','20:00'],
         q:'Omotesando Ukai-tei', addr:'Omotesando GYRE 5F, 5-10-1 Jingumae, Shibuya-ku, Tokyo 150-0001',
-        notes:'Ukai is a family of restaurants that began in the hills west of Tokyo, and Ukai-tei is its teppanyaki house. The Omotesando room, on the fifth floor of the GYRE building, is furnished with antiques, stained glass and old timber, more private club than grill. Your chef cooks at your own iron plate: live abalone and seasonal seafood, then Japanese black wagyu, then garlic rice finished on the plate, before dessert and coffee are served in a separate salon. Polished, generous and relaxed, a lovely Saturday night for four.',
+        notes:'Ukai is a family of restaurants that began in the hills west of Tokyo, and Ukai-tei is its teppanyaki house. The Omotesando room, on the fifth floor of the GYRE building, is furnished with antiques, stained glass and old timber, more private club than grill. Your chef cooks at your own iron plate: live abalone and seasonal seafood, then Japanese black wagyu, then garlic rice finished on the plate, before dessert and coffee are served in a separate salon. You will have the Christmas set menu, as agreed. Polished, generous and relaxed, a lovely Saturday night for four.',
         alert:NOSCENT }
     ] },
 
@@ -675,6 +680,9 @@ var DAYS = [
         title:'Asakusa & Senso-ji', sub:RYAN,
         q:'Senso-ji', addr:'2-3-1 Asakusa, Taito-ku, Tokyo 111-0032',
         notes:'Tokyo’s oldest temple. Through the Kaminarimon gate and its giant red lantern, the Nakamise shopping street leads to the main hall; in late December its stalls are full of New Year decorations. Sunday mornings get busy, so the earlier the better.' },
+      { time:'Lunch', type:'restaurant', badge:'Being planned', status:'pending',
+        title:'Lunch · being planned', sub:'Yakitori à la carte, on the 19th or the 20th',
+        notes:'As you asked, Tomoko-san is planning a relaxed à la carte yakitori lunch on one of these two days, timed around Ryan-san’s route; on the other day, a quick stop for one of Tokyo’s famous wagyu sando. Details to follow on WhatsApp.' },
       { time:'Afternoon', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Yanaka & Nezu', sub:RYAN,
         q:'Yanaka Ginza', addr:'3-13-1 Yanaka, Taito-ku, Tokyo 110-0001',
@@ -702,9 +710,9 @@ var DAYS = [
         title:'Imperial Hotel Kyoto', sub:'Gion · two nights',
         q:'Imperial Hotel Kyoto', addr:HOTELS.imperial.addr,
         notes:'The Imperial Hotel’s newest house opened in March 2026 inside the Yasaka Kaikan, a 1936 theatre building in Gion that is a registered cultural property. The best of Gion is on the doorstep: Hanamikoji, Kennin-ji and Yasaka Shrine are a few minutes’ walk, and so is tomorrow night’s dinner.' },
-      { time:'Evening', type:'restaurant', badge:'At leisure', status:'pending',
-        title:'Dinner at leisure', sub:'Nothing booked tonight',
-        notes:'Gion and Pontocho are on your doorstep. Message us on WhatsApp for an idea nearby.' }
+      { time:'Evening', type:'restaurant', badge:'Being planned', status:'pending',
+        title:'Dinner · kept free for now', sub:'You arrive late into Kyoto',
+        notes:'Kept open as you are arriving late. Tomoko-san is checking Kichi for you, as you asked, and a meat kaiseki at 20:00 is on hold if you would like it. Otherwise Gion and Pontocho are on your doorstep.' }
     ] },
 
   /* ── DAY 6 · Tue 22 Dec · Higashiyama, Gion, Oka ── */
@@ -746,7 +754,7 @@ var DAYS = [
         title:'Tempura Matsu', sub:'Lunch · Tempura & kaiseki · Umezu, on the Katsura River',
         facts:['Tempura kaiseki','4 covers','12:00'],
         q:'Tempura Matsu Kyoto', addr:'21-26 Umezu Onawabacho, Ukyo-ku, Kyoto 615-0925',
-        notes:'A family restaurant on the bank of the Katsura River, a short drive downstream from Arashiyama, cooking for half a century. This is tempura inside a kaiseki frame: a long seasonal course in which the frying is only one chapter, with river and sea fish, winter vegetables, inventive small dishes and remarkable vessels; cold courses have arrived in bowls carved from ice. The younger chef trained in New York kitchens and it shows in the ideas, but the roots are pure Kyoto. A fitting farewell to the city.',
+        notes:'A family restaurant on the bank of the Katsura River, a short drive downstream from Arashiyama, cooking for half a century. This is tempura inside a kaiseki frame: a long seasonal course in which the frying is only one chapter, with river and sea fish, winter vegetables, inventive small dishes and remarkable vessels; cold courses have arrived in bowls carved from ice. The younger chef trained in New York kitchens and it shows in the ideas, but the roots are pure Kyoto. A fitting farewell to the city. The lunch usually runs about an hour and a half; we have asked the kitchen to keep it a little shorter so Ryan-san can fit in Kinkaku-ji before your train.',
         alert:FRAGRANCE },
       { time:'Early afternoon', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Kinkaku-ji', sub:RYAN,
@@ -866,7 +874,7 @@ var DIET = {
     ['Ariana','No pork · no squid or scallops'],
     ['Gabriel','No pork · no squid or scallops']
   ],
-  note:null,
+  note:'You have asked for meals that are not too large: we ask each kitchen for smaller portions or a shorter menu where they can, and at any omakase you can simply tell the chef when you have had enough.',
   ja:{
     names:[['ルース','Ruth'],['ディミトリ','Dimitri'],['アリアナ','Ariana'],['ガブリエル','Gabriel']],
     cannot:['豚肉'],
@@ -874,6 +882,44 @@ var DIET = {
     notes:['アレルギーはありません。微量の混入は問題ありません。','醤油・ナッツ・ごまは大丈夫です。']
   }
 };
+
+/* ══════════════ WISH LIST (canvas Wish List tab, 10 Dec 2026) ══════════════ */
+var WISHLIST = {
+  requested:[
+    { name:'Sushi Sugita', note:'Nihonbashi · your request · Tomoko-san is waiting for a cancellation seat for four', q:'Sushi Sugita Nihonbashi' }
+  ],
+  planning:[
+    { name:'Lunch on 19 or 20 December', note:'A relaxed à la carte yakitori lunch, planned by Tomoko-san around Ryan-san’s route' },
+    { name:'A quick wagyu sando', note:'One of Tokyo’s famous wagyu sando stops, fitted into Ryan-san’s route' },
+    { name:'Kichi, Kyoto', note:'Your request · Tomoko-san is checking. Dinner on 21 December is kept free for now; a meat kaiseki at 20:00 is on hold' }
+  ],
+  prefs:[
+    ['🍽️','Lighter meals','Not too much food: we ask for smaller portions or shorter menus where kitchens allow, and at any omakase you can stop whenever you like.'],
+    ['🍣','The best food, set menus included','You chose set-menu and omakase counters, where the best cooking in Japan happens, on the understanding that you can stop at any point.'],
+    ['⏰','Dinner times','You prefer 19:30–20:00. Many top counters seat only at 17:30/20:30 or 17:00/20:00, which is why some dinners are at 20:30.'],
+    ['🚶','17 December','No plans on your arrival day: a free walk around after landing.']
+  ]
+};
+PLACE_IDS['Sushi Sugita Nihonbashi']='ChIJAQBM40SJGGARE_FACL6szA0';
+function renderWishlist(){
+  var conf=[];DAYS.forEach(function(d){d.stops.forEach(function(s){if(s.featured&&s.type==='restaurant')conf.push({date:d.date,s:s});});});
+  function row(name,meta,badgeCls,badge,q){
+    return '<div class="res-row"><div class="res-info"><div class="res-name">'+esc(name)+'</div><div class="res-meta">'+esc(meta)+'</div>'
+      +(badge?'<div class="res-badges"><span class="stop-badge '+badgeCls+'">'+esc(badge)+'</span></div>':'')+'</div>'
+      +(q?'<a class="res-map" href="'+gm(q)+'" target="_blank" rel="noopener" aria-label="Map for '+esc(name)+'">📍</a>':'')+'</div>';
+  }
+  var h='<div class="trip-banner"><div class="trip-banner-kana">What you asked for</div><h2>Your Wish List</h2><div class="banner-dates">Secured, requested and still being planned</div></div>'
+    +'<div class="section-label"><span class="sec-num">1</span>Secured</div><div class="res-card">';
+  conf.forEach(function(t){var s=t.s;h+=row(s.title,fmtDate(t.date,{weekday:'short',day:'numeric',month:'short'})+' · '+s.time+' · '+(s.sub||'').split(' · ').slice(1).join(' · '),s.status,s.badge,s.q);});
+  h+='</div><div class="section-label"><span class="sec-num">2</span>Requested</div><div class="res-card">';
+  WISHLIST.requested.forEach(function(w){h+=row(w.name,w.note,'requested','Requested',w.q);});
+  h+='</div><div class="section-label"><span class="sec-num">3</span>Being planned</div><div class="res-card">';
+  WISHLIST.planning.forEach(function(w){h+=row(w.name,w.note,'pending','Being planned',w.q);});
+  h+='</div><div class="section-label"><span class="sec-num">4</span>Your preferences</div><div class="util-card">';
+  WISHLIST.prefs.forEach(function(p){h+='<div class="rule-item"><span class="rule-icon">'+p[0]+'</span><div class="rule-text"><strong>'+esc(p[1])+'</strong>'+esc(p[2])+'</div></div>';});
+  h+='</div><div class="st-foot">Anything else on your list? Message us on WhatsApp.</div>';
+  document.getElementById('tab-wishlist').innerHTML=h;
+}
 
 /* Discover */
 var DISCOVER = {
@@ -1617,7 +1663,7 @@ document.querySelector('.tab-nav').addEventListener('click',function(e){
 function fixHeaderOffset(){var h=document.getElementById('app-header'),m=document.getElementById('main-content');if(h&&m)m.style.paddingTop=h.offsetHeight+'px';}
 function renderAll(){
   safe(renderHeader,'Header');
-  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
+  safe(renderItinerary,'Itinerary');safe(renderTables,'Tables');safe(renderWishlist,'Wish List');safe(renderDining,'Dining');safe(renderDiscover,'Discover');
   safe(renderUtilities,'Utilities');safe(renderEmergency,'Emergency');
   safe(tickClock,'Clock');
   fixHeaderOffset();
