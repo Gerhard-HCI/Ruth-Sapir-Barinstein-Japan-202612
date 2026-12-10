@@ -448,7 +448,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v1</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v2</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -540,7 +540,7 @@
            CANVAS · Confirmation · Diet tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v1',
+  version: 'v2',
   tripTitle: 'Tokyo & Kyoto in December',
   client: 'Ruth Sapir-Barinstein',
   startDate: '2026-12-17',
@@ -1518,7 +1518,7 @@ var HCIStatement=(function(){
   }
   function unlock(){
     var pwEl=document.getElementById('st-pw'),btn=document.getElementById('st-go'),err=document.getElementById('st-err');
-    var pw=pwEl.value;if(!pw)return;
+    var pw=(pwEl.value||'').replace(/[\s\u00AD\u2010-\u2015-]/g,'');if(!pw)return;
     btn.disabled=true;btn.textContent='Unlocking…';err.textContent='';
     tryDecrypt(BLOBS.staff,pw)
       .catch(function(){return tryDecrypt(BLOBS.guest,pw);})
