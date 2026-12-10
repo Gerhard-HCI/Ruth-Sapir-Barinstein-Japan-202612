@@ -448,7 +448,7 @@
   <div class="hdr-top">
     <div class="hdr-left">
       <div>
-        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v5</span></div>
+        <div class="hdr-dest">Japan · December 2026<span class="hdr-ver" id="hdr-ver">v6</span></div>
         <div class="hdr-hc">Happy Camper</div>
       </div>
     </div>
@@ -542,7 +542,7 @@
            CANVAS · Confirmation · Diet tabs
 ═══════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: 'v5',
+  version: 'v6',
   tripTitle: 'Tokyo & Kyoto in December',
   client: 'Ruth Sapir-Barinstein',
   startDate: '2026-12-17',
@@ -706,6 +706,9 @@ var DAYS = [
         title:'Shinkansen to Kyoto', sub:'Tokyo → Kyoto · about 2 h 15 min · booked by you',
         q:'Tokyo Station', addr:'1 Marunouchi, Chiyoda-ku, Tokyo 100-0005',
         notes:'Sit on the right-hand side (seat E) for a chance of Mount Fuji, about 40 minutes out of Tokyo. You are back at the Okura on the 23rd, so ask the hotel to keep anything you will not need in Kyoto and travel light.' },
+      { time:'Lunch', type:'restaurant', badge:'To be confirmed', status:'pending',
+        title:'Lunch · to be confirmed', sub:'Details to follow',
+        notes:'Lunch today depends on your train time; we will suggest something on the way or near the hotel.' },
       { time:'Afternoon', type:'hotel', badge:'Self-booked', status:'self-booked',
         title:'Imperial Hotel Kyoto', sub:'Gion · two nights',
         q:'Imperial Hotel Kyoto', addr:HOTELS.imperial.addr,
@@ -728,6 +731,9 @@ var DAYS = [
         title:'Ninenzaka & Sannenzaka', sub:RYAN,
         q:'Ninenzaka', addr:'Ninenzaka, Higashiyama-ku, Kyoto',
         notes:'Stepped stone lanes lined with tea houses, pottery shops and Kyoto sweets: the loveliest approach to Kiyomizu. Mind your footing on Sannenzaka; local superstition says a fall here brings three years of bad luck.' },
+      { time:'Lunch', type:'restaurant', badge:'To be confirmed', status:'pending',
+        title:'Lunch · to be confirmed', sub:'Details to follow',
+        notes:'Lunch on your Higashiyama walk is still to be confirmed. Ryan-san knows the area well; details to follow on WhatsApp.' },
       { time:'Afternoon', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Gion walk', sub:RYAN,
         q:'Hanamikoji Street Gion', addr:'Hanamikoji-dori, Gionmachi Minamigawa, Higashiyama-ku, Kyoto 605-0074',
@@ -742,8 +748,8 @@ var DAYS = [
 
   /* ── DAY 7 · Wed 23 Dec · Arashiyama, Tempura Matsu, Kinkaku-ji, back to Tokyo ── */
   { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Kyoto','Tokyo'], hotel:'okura', people:['ryan'], occasion:'Back to Tokyo', feature:true,
-    headline:'Arashiyama, tempura by the river, the Golden Pavilion',
-    notes:'A last morning in Kyoto with Ryan-san in the west of the city, a long tempura lunch on the Katsura River, Kinkaku-ji, then the 15:45 shinkansen back to Tokyo and the Okura. Ask the Imperial Hotel on the 22nd to send large cases ahead to the Okura by takkyubin, so they are waiting when you arrive.',
+    headline:'Arashiyama, tempura by the river, a late night in Nakameguro',
+    notes:'A last morning in Kyoto with Ryan-san in the west of the city, a long tempura lunch on the Katsura River, Kinkaku-ji, then the 15:45 shinkansen back to Tokyo, and a late, lively last dinner in Nakameguro. Ask the Imperial Hotel on the 22nd to send large cases ahead to the Okura by takkyubin, so they are waiting when you arrive.',
     stops:[
       { time:'Morning', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Arashiyama & Tenryu-ji', sub:RYAN,
@@ -765,9 +771,15 @@ var DAYS = [
         q:'Kyoto Station', addr:'Higashishiokoji-cho, Shimogyo-ku, Kyoto 600-8216',
         notes:'Kinkaku-ji to Kyoto Station is about 30 minutes by car; aim to be on the platform 15 minutes early. Heading east, Mount Fuji appears on the left-hand side (seat A).' },
       { time:'Evening', type:'hotel', badge:'Self-booked', status:'self-booked',
-        title:'Back at The Okura Tokyo', sub:'Your last night · dinner at leisure',
+        title:'Back at The Okura Tokyo', sub:'Check in and freshen up',
         q:'The Okura Tokyo', addr:HOTELS.okura.addr,
-        notes:'Nothing booked tonight. After a travel day, the Okura’s own restaurants are an easy and very good choice.' }
+        notes:'Time to settle back in before a late dinner. Nakameguro is about 20 minutes from the Okura by taxi.' },
+      { time:'21:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
+        title:'Nakame no Teppen', sub:'Late dinner · Robatayaki izakaya · Nakameguro',
+        facts:['Robata grill','4 covers','21:30'],
+        q:'Nakame no Teppen Honten', addr:'Plage Meguro 1F, 3-9-5 Kamimeguro, Meguro-ku, Tokyo 153-0051',
+        notes:'A complete change of register for your last night: a hidden robatayaki izakaya in Nakameguro, entered by crouching through a low doorway into a dim, wood-lined room around the charcoal grill. The cooks shout orders, grill fish and skewers over the coals and pass dishes across on long paddles. Order a few things at a time and share: the sashimi platter, grilled fish, and the house uni and ikura mac and cheese are the ones people talk about. Lively, loud and a lot of fun. Izakaya menus include pork, so mention your no-pork rule as you order.',
+        alert:GRILL }
     ] },
 
   /* ── DAY 8 · Thu 24 Dec · Departure ── */
@@ -826,6 +838,7 @@ var JA_DIR = {
   'Omotesando Ukai-tei':{ name:'表参道 うかい亭', en:'Omotesando Ukai-tei', addr:'〒150-0001 東京都渋谷区神宮前5-10-1 表参道ジャイル 5F', tel:'+81354675252' },
   'Sushi Nakano Minami-Aoyama Tokyo':{ name:'鮨 なかの', en:'Sushi Nakano', addr:'〒107-0062 東京都港区南青山3-4-12', tel:'+81334232525' },
   'Gion Nikuryori Oka Kyoto':{ name:'祇園 肉料理おか', en:'Gion Nikuryori Oka', addr:'〒605-0074 京都府京都市東山区祇園町南側577-3', tel:'+81757463465' },
+  'Nakame no Teppen Honten':{ name:'中目のてっぺん 本店', en:'Nakame no Teppen', addr:'〒153-0051 東京都目黒区上目黒3-9-5 プラージュ・メグロ 1F', tel:'+81357244439' },
   'Tempura Matsu Kyoto':{ name:'天ぷら 松', en:'Tempura Matsu', addr:'〒615-0925 京都府京都市右京区梅津大縄場町21-26', tel:'+81758819190' },
   'Tsukiji Outer Market':{ name:'築地場外市場', en:'Tsukiji Outer Market', addr:'〒104-0045 東京都中央区築地4-16-2', tel:'' },
   'Meiji Jingu':{ name:'明治神宮', en:'Meiji Jingu', addr:'〒151-8557 東京都渋谷区代々木神園町1-1', tel:'' },
@@ -889,7 +902,7 @@ var WISHLIST = {
     { name:'Sushi Sugita', note:'Nihonbashi · your request · Tomoko-san is waiting for a cancellation seat for four', q:'Sushi Sugita Nihonbashi' }
   ],
   planning:[
-    { name:'Lunch on 19 or 20 December', note:'A relaxed à la carte yakitori lunch, planned by Tomoko-san around Ryan-san’s route' },
+    { name:'Lunches, 19–22 December', note:'To be confirmed. Tomoko-san is planning a relaxed à la carte yakitori lunch on the 19th or 20th, around Ryan-san’s route' },
     { name:'A quick wagyu sando', note:'One of Tokyo’s famous wagyu sando stops, fitted into Ryan-san’s route' },
     { name:'Kichi, Kyoto', note:'Your request · Tomoko-san is checking. Dinner on 21 December is kept free for now; a meat kaiseki at 20:00 is on hold' }
   ],
@@ -900,6 +913,7 @@ var WISHLIST = {
     ['🚶','17 December','No plans on your arrival day: a free walk around after landing.']
   ]
 };
+PLACE_IDS['Nakame no Teppen Honten']='ChIJ81anOUmLGGARBIyuNq4NQqQ';
 PLACE_IDS['Sushi Sugita Nihonbashi']='ChIJAQBM40SJGGARE_FACL6szA0';
 function renderWishlist(){
   var conf=[];DAYS.forEach(function(d){d.stops.forEach(function(s){if(s.featured&&s.type==='restaurant')conf.push({date:d.date,s:s});});});
@@ -1161,7 +1175,7 @@ function routeSummary(){
 function renderItinerary(){
   var today=isoToday();
   var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
-  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 Guided by Ryan-san','🍣 Five reserved tables','🎄 Tokyo in December'];
+  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 Guided by Ryan-san','🍣 Seven reserved tables','🎄 Tokyo in December'];
   var h='<div class="trip-banner">'
     +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
@@ -1550,8 +1564,8 @@ function renderEmergency(){
 ═══════════════════════════════════════════════════════ */
 var HCIStatement=(function(){
   var BLOBS={
-    guest:'1/pJuVKNWOgxQNMrr1iQuko2AWBzHbkqDUldp2aOuFyQ/s50Lv2ObP8oRHYsNVyRzw6jK3L2LoXLtzfas/W+05XUt+pb0AL9SrJKS7BSh+Fh8FPl8QuGz4BHpyUlir7Ms14UTyo86RDEeOJ/jCIx7vsn6n3yYe205ESSVTP5ogdSOOMgMHDj2VNk4CLY6UTV9bXnck8AryITo7R4Hnzqoq5z0CeALdSUoLWzlICl6e3xv5L5FlQ2O2S+mVJvJSxhYEOLXPEmgx5Pax1/DEBZbrMhMQG6W1ZW+Y/ff7RCIwHcbUjm60lZMKZ6o3ox0Gxh/yqZBTOu48ImhERI4hEWgTltm8QezVxUNvMGVsidGZwVpxiQptNNLwT90q8RcxCjmwVJ5o7ViFuU2e7zyy1siNDHPpdk6TMaxXpC5Ys237s7j1Bm3lklAR6OyHJGFUpJtZpyd59g4U+M7K6P8wGEnkfIjQCxAvZQEweWXDssO7YvM8OG8AWV7CadNh01G9a6Vif7qhhHPnaHB/coBepfyYa2Ufvb+CqoDXk3cgb+bzDsWcitLsvzE5CCWEqq5YklLVBu9pkig++deJ9/pQt9y3h4msoohH3EZOnBN+uci6gdauOkxSw8h0Ex78wM5ofC168knvCU8zYrlzfTKBAh33/z1O824IA9yVnzd1amMQlYa0USX6aeSq+EqdiGBPnmZ0J7nlcLEkx7bsbMuFkZffwSA61IYDE+Bg0iNLHv5hYiqSkdZ5rPaQJvin6l2VI3D75FyDcMObsGRLXnns12/uzQONRUaXqYnuosUxIRmno8hUSIMV5iD2bs1ucGojAUG0hqwMICGLTh79CbSKtF5mIH9II+yXZmE0ZYPSQ4pEFu962gsPJK2ScrjsL5C6pQVi/uUvOtmsLf63HdbKlf9wwsfrNxAmC8ih0woLGkVmlSEJ3AONMWQI7WDLarAUXfGS6Wwx8ApsbE1Pf/4XFayZioNPXeu5RrYmah63AbHwt4ajvdUAdYCeuv66GQzMwQ7011haiwglxQuJ7wMAqqPgESG3CcKQ3YcS6YeM9oncvbF06Elp5b8PbOgZ9OM8okwuV80Zd4PaqlDGU93VXW6hV8RkYy12QncYETcKwtLaIlcQTntAKKOPo+Wupi1MFqYSWO7Yi1TJSqUxZRP/kkOoVJpagaKyKartHSDwsgPa/S75rn3xfU1KKpQ/CbSi9rpRk1mnKwGY7XtQFRdN3pKFOzCDHCHazmqQd4o9CMznBeheQl9v4hr1az5Ejh6X/iEoMn1o/NJzR9ZbKW/lNPy/V/lIDZ+pBaeWRc/Aw9AWtO8lQv8TGS42m+dTop2tNdke3uuV6GCEg6pPApD/vepoz1wcRcqVXDNkwu+BqFMOZUY99eLnz+UYTFgFWFbTk6AZpt4Byn6a1f+xUiCFCQ/YmrU+M7zJU5nuyUctuANZXJxokIKi/hE9Cc64oWL3ydhf+e4Q9MXIbVQKLCWPl/mD8kSEECcUD5HH9keccmslZXhS06bGdRbF1HOTRLtVfOCBoSKyrMBXrccXh7LljOraQrxG+ZaYbVfH2HD6qdVzXOEf3gmXznLlOhmyjKV3hTiXXr7eHwhtGvxHuAzg18F3PMkODQ3OH/gQwfffYUQ34ZDMc=',
-    staff:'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'
+    guest:'tvL0fjeWUF4koRBlrCnQbT+AJoTxu09KpIbX4ZG/pJK3RyUOchPod9bqG8oddvm2q8cFf/go1LTs7rNiAVOWxXHq1OfFGiVrJa/jmFMKwWsmdxANiiQlhYR7iJ6kH0ENrdkd3/1wQccC12x3Uu23yC2cpAHQXlfdIHzTgoqpBKwwT12Z+XFDPrgSqO6Mqif5nb1Cs8m8AwoEc8a6aHRJBHs1EddqVL0DiBY/s5Kd/Iu63Ep6XkvDhonULpE+QwSi96n9f/GVBFNCR4b3vdZDp0pf89TQmDGSmLSj33UjnhCPFZnNcFn715itnRS9l88st9xJr87gvtC7T5uhsBJlZ3mPcPyIuLxPJsTRVaVdb6b6oZSFBjVKG1lJCOpMZW8b7/Yk5jg648A4LVpFX71khPCK2eZJ0jxtPR5qi3wYrP+Esd7L5jFIsXSsfJ25NBGkFYv5o4YkhWnOFiQJfTiG5Nv7jepGhWgWcJDo/XOrF3PTli6CYKeWCSic4G8DQ+pswwNy17hed+IR0UiaM8jQd4w6PzVFxdzzr4/+pNtSykpGu8GTR/KStTjielCFSRuJUWHJa90HCLeQniWeKj0iDQuDzzH2P1o1K1dsUDGcRaAn6mAuNov+qX3quaKBJvTRhrd5rC+MwsSc0m/BfcGivzF73TKzEffjq94DTn3xdts9Jt5XyUAdjKW5zO2XO2yvOwlqxtajqaWuXHx+TzSerIdC9vqR1OeQMbRVSnrNrRCD6I9eeCWrS33354v2PzQIkv6YacafNETnJ6U8sQPkg12oehu4yyvnvYLe+uZQHJKD2oSetP6uYARj1h9rtEJ73kMDTLiyXmh0TTUg/zR50ZG15Ed2ED07Jdiuqvlq0peEDvptOIgNEeVXsP9XC3W3K9DRWeIY7SIAOaAe7sr1NaMG4X7Tj7GZIEA66MTB8Z1ZYkz6SnjapTMQnz+6HjlgdteMcIX5skvv+NnYo4Rdgye+RhgXbPxHWx3zHWnrCM9m+LGeZ6dNzRAiR+9fMMgGVWD03Bt+rXJ+saFl8LRVa2rQoghVDZukGXQh1MiPult73MtndwPLj68iI90UIWDHBnkbc74shFHnhHr3PCTPLMCAYpA7ITSPeQPv6eL6quhkobhSxZETAffDv5PC3ia9dUOPIERUFtiv4qyYpdpKMzeOPsEv9o44NzNeeH55MyEAsmkfdo+gDv4+DWFEQzj6Ofu3mHdXaIdXlPQwNDAQ/YxT9/4MzwVZMIXX8N/7JTz68NgK60yKqoG84UaiRvAhiXiLtGkP4XAkcNLcmK+4Iqhu+B25Z+wEtXQtQiqaN43iqb6MbcfMRGUPtQRanm05S4R3vluf8vvRFd85dAdFnC1RC/MmRicR4jvW7qQ8mWvsL/BcpmRZYtovmpGVRSVY4W7SvS5UuUg/FmnQXnMWamAXgvXIfYjYKD0fTkNuc4lQzQn0709VT2ibWmEvm6Out/4/38d9it8uGAaYWC4IXstybvVWrOz+WoY5v7Q9qocmBeCTOLyQvGANZwFpEZzP30ib3YMXWkOsjbkdqKZRow9PXZrjDY1jRlz+267rPqP8CnGQDN8GiKmP6Es5UlHIzMfRIF8b6i6t3nOYrwvFe/E5RkJrKl+43wIg6SBlvdj8RMokgKqHRkfMd/1qhirgWzn+5SemC0Br5+ROjxs8i0RzhZgdK+iHdZWd1gjGhjm5ipJbN/6oGB6HfiLJXwYT1z4aLRHU4IheSl2CTJ4q5TqnYS9ulX6y+RPL0LB47MYXhqM0xMlwmNlT5JfV0nZKuxnAq/8=',
+    staff:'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'
   };
   var ITER=250000, IDLE_MS=120000, idleTm=null, unlocked=false;
   function el(){return document.getElementById('tab-statement');}
