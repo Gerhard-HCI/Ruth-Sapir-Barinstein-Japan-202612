@@ -1174,7 +1174,8 @@ function routeSummary(){
 function renderItinerary(){
   var today=isoToday();
   var nights=DAYS.filter(function(d){return !!d.hotel;}).length;
-  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 Guided by Ryan-san','🍣 Seven reserved tables','🎄 Tokyo in December'];
+  var tableCount=DAYS.reduce(function(total,day){return total+day.stops.filter(function(stop){return stop.type==='restaurant'&&stop.featured;}).length;},0);
+  var chips=['👥 '+CONFIG.guests.join(' · '),'🧭 Guided by Ryan-san','🍣 '+tableCount+' reserved tables','🎄 Tokyo in December'];
   var h='<div class="trip-banner">'
     +'<div class="trip-banner-kana">A Private Journey · Happy Camper</div>'
     +'<h2>'+esc(CONFIG.tripTitle)+'</h2>'
