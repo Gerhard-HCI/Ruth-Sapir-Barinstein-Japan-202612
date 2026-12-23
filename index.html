@@ -198,6 +198,8 @@
     .stop-badge.walk-in{background-color:#FFF2CC;color:#6B5000;border:1px solid rgba(107,80,0,.2)}
     .stop-badge.self-booked{background-color:#F4CCCC;color:#7B1A1A;border:1px solid rgba(123,26,26,.2)}
     .stop-badge.suggestion{background-color:#BBDEFB;color:#0D3C6E;border:1px solid rgba(13,60,110,.2)}
+    .stop-badge.cancelled{background-color:#F3F3F3;color:#4A4A4A;border:1px solid #D2D2D2}
+    .stop-card.is-cancelled{background-color:#F3F3F3;border-color:#D2D2D2}
     .stop-badge.pending{background-color:#ECEFF1;color:#546E7A;border:1px solid rgba(84,110,122,.22)}
     .stop-badge.ryan{background-color:#D9D2E9;color:#46307A;border:1px solid rgba(70,48,122,.2)}
     .bl-dot.ryan{background-color:#D9D2E9;border:1px solid rgba(70,48,122,.35)}
@@ -638,9 +640,9 @@ var DAYS = [
         notes:'A world of digital art with no map and no set route: the works move between rooms, merge with each other and respond to you. Plan on around two hours, and wear comfortable shoes. Azabudai Hills is a short ride from the Okura, so there is time to rest before dinner.' },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Sumibi Yakiniku Nakahara', sub:'Dinner · Yakiniku · Ichigaya',
-        facts:['Wagyu yakiniku','4 covers','20:30'],
+        facts:['Wagyu yakiniku','4 covers originally booked','20:30'],
         q:'Sumibi Yakiniku Nakahara Ichigaya', addr:'GEMS Ichigaya 9F, 4-3 Rokubancho, Chiyoda-ku, Tokyo 102-0085',
-        notes:'Kentaro Nakahara is the closest thing Tokyo has to a yakiniku philosopher. He buys whole cattle from farmers he knows, then cuts every part to its own thickness and angle, so each cut cooks and chews exactly as it should. Start with the tongue, the house signature, then work through cuts most visitors never see, grilled over binchotan with the staff guiding you at the table. Nothing like a backyard barbecue: this is wagyu treated with the precision of a sushi counter. It is a beef restaurant, which suits your no-pork table perfectly.',
+        notes:'Kentaro Nakahara is the closest thing Tokyo has to a yakiniku philosopher. He buys whole cattle from farmers he knows, then cuts every part to its own thickness and angle, so each cut cooks and chews exactly as it should. Start with the tongue, the house signature, then work through cuts most visitors never see, grilled over binchotan with the staff guiding you at the table. Nothing like a backyard barbecue: this is wagyu treated with the precision of a sushi counter. ',
         alert:GRILL }
     ] },
 
@@ -665,9 +667,9 @@ var DAYS = [
               ['Shibuya Scramble Crossing','Best at dusk, ideally from above','Shibuya Scramble Crossing']] },
       { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Ukai-tei Omotesando', sub:'Dinner · Teppanyaki · Omotesando',
-        facts:['Wagyu teppanyaki','Christmas set menu','4 covers','20:00'],
+        facts:['Wagyu teppanyaki','Christmas set menu · smaller portions','4 covers','20:00'],
         q:'Omotesando Ukai-tei', addr:'Omotesando GYRE 5F, 5-10-1 Jingumae, Shibuya-ku, Tokyo 150-0001',
-        notes:'Ukai is a family of restaurants that began in the hills west of Tokyo, and Ukai-tei is its teppanyaki house. The Omotesando room, on the fifth floor of the GYRE building, is furnished with antiques, stained glass and old timber, more private club than grill. Your chef cooks at your own iron plate: live abalone and seasonal seafood, then Japanese black wagyu, then garlic rice finished on the plate, before dessert and coffee are served in a separate salon. You will have the Christmas set menu, as agreed. Polished, generous and relaxed, a lovely Saturday night for four.',
+        notes:'Ukai is a family of restaurants that began in the hills west of Tokyo, and Ukai-tei is its teppanyaki house. The Omotesando room, on the fifth floor of the GYRE building, is furnished with antiques, stained glass and old timber, more private club than grill. Your chef cooks at your own iron plate: live abalone and seasonal seafood, then Japanese black wagyu, then garlic rice finished on the plate, before dessert and coffee are served in a separate salon. The restaurant agreed to serve the Christmas set menu in smaller portions.',
         alert:NOSCENT }
     ] },
 
@@ -691,9 +693,9 @@ var DAYS = [
               ['Nezu Shrine','Red torii tunnel · open until 17:00','Nezu Shrine']] },
       { time:'20:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Sushi Nakano', sub:'Dinner · Edomae sushi · Minami-Aoyama',
-        facts:['Sushi omakase','4 covers','20:30'],
+        facts:['À la carte-style ordering','Main counter','4 covers','20:30'],
         q:'Sushi Nakano Minami-Aoyama Tokyo', addr:'3-4-12 Minami-Aoyama, Minato-ku, Tokyo 107-0062',
-        notes:'Yuta Nakano trained in the Kusunoki tradition and serves classic Edomae sushi: properly seasoned shari blended from aged red and white vinegars, fish aged and cured with care. What makes his counter special is the man himself. He is warm, funny and delighted to explain each piece, which makes this serious sushi without a trace of stiffness. Expect a run of hikari-mono and tuna that builds to a proper toro finish. The entrance is a plain wooden sliding door that is easy to walk past, so allow a few minutes to find it. Your dietary notes (no pork, no squid or scallops) are passed to the counter in advance.',
+        notes:'Yuta Nakano trained in the Kusunoki tradition and serves classic Edomae sushi: properly seasoned shari blended from aged red and white vinegars, fish aged and cured with care. What makes his counter special is the man himself. He is warm, funny and delighted to explain each piece, which makes this serious sushi without a trace of stiffness. The restaurant agreed to serve you at the main counter and let you order the dishes and portions you wanted. The entrance is a plain wooden sliding door that is easy to walk past, so allow a few minutes to find it. Your dietary notes (no pork, no squid or scallops) are passed to the counter in advance.',
         alert:FRAGRANCE }
     ] },
 
@@ -713,9 +715,9 @@ var DAYS = [
         title:'Imperial Hotel Kyoto', sub:'Gion · two nights',
         q:'Imperial Hotel Kyoto', addr:HOTELS.imperial.addr,
         notes:'The Imperial Hotel’s newest house opened in March 2026 inside the Yasaka Kaikan, a 1936 theatre building in Gion that is a registered cultural property. The best of Gion is on the doorstep: Hanamikoji, Kennin-ji and Yasaka Shrine are a few minutes’ walk, and so is tomorrow night’s dinner.' },
-      { time:'Evening', type:'restaurant', badge:'Being planned', status:'pending',
-        title:'Dinner · kept free for now', sub:'You arrive late into Kyoto',
-        notes:'Kept open as you are arriving late. Tomoko-san is checking Kichi for you, as you asked, and a meat kaiseki at 20:00 is on hold if you would like it. Otherwise Gion and Pontocho are on your doorstep.' }
+      { time:'Evening', type:'restaurant', badge:'Free evening', status:'logistics',
+        title:'Dinner at leisure', sub:'No dinner reservation',
+        notes:'The evening was kept free after your arrival in Kyoto.' }
     ] },
 
   /* ── DAY 6 · Tue 22 Dec · Higashiyama, Gion, Oka ── */
@@ -740,16 +742,16 @@ var DAYS = [
         notes:'The teahouse quarter of Gion Kobu: Hanamikoji, the willow-lined Shirakawa canal, and Kennin-ji, Kyoto’s oldest Zen temple, with twin dragons on the ceiling. If you see a geiko or maiko on her way to an engagement, give her room and do not stop her for photographs; photography is banned on some private lanes here.' },
       { time:'20:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Gion Nikuryori Oka', sub:'Dinner · Niku kappo · Gion',
-        facts:['Aged-beef kappo','4 covers','20:00'],
+        facts:['Lighter wagyu menu','4 covers','20:00'],
         q:'Gion Nikuryori Oka Kyoto', addr:'577-3 Gionmachi Minamigawa, Higashiyama-ku, Kyoto 605-0074',
-        notes:'Yoshitaka Oka ran an Italian restaurant in Gion for 24 years before turning it, in 2021, into a counter devoted entirely to aged beef. His meat comes from Sakaeya, the Shiga butcher whose dry-aged wagyu chefs across Japan queue for, and he cooks it over binchotan with the restraint of a kappo chef rather than the swagger of a steakhouse: seared tartare, a remarkable fried steak, slices of loin, and soba to finish. Small garden behind the counter, dim light, glowing charcoal. Kyoto at its most atmospheric, and a two-minute walk from the Imperial Hotel.',
+        notes:'Yoshitaka Oka ran an Italian restaurant in Gion for 24 years before turning it, in 2021, into a counter devoted entirely to aged beef. His meat comes from Sakaeya, the Shiga butcher whose dry-aged wagyu chefs across Japan queue for, and he cooks it over binchotan with the restraint of a kappo chef rather than the swagger of a steakhouse: seared tartare, a remarkable fried steak, slices of loin, and soba to finish. The reservation moved from 19:30 to 20:00. Oka-san prepared a lighter menu: small starters, steak, rice and dessert.',
         alert:NOSCENT }
     ] },
 
   /* ── DAY 7 · Wed 23 Dec · Arashiyama, Tempura Matsu, Kinkaku-ji, back to Tokyo ── */
   { date:'2026-12-23', dayNum:7, weekday:'Wednesday, 23 December', cities:['Kyoto','Tokyo'], hotel:'okura', people:['ryan'], occasion:'Back to Tokyo', feature:true,
-    headline:'Arashiyama, tempura by the river, a late night in Nakameguro',
-    notes:'A last morning in Kyoto with Ryan-san in the west of the city, a long tempura lunch on the Katsura River, Kinkaku-ji, then the 15:45 shinkansen back to Tokyo, and a late, lively last dinner in Nakameguro. Ask the Imperial Hotel on the 22nd to send large cases ahead to the Okura by takkyubin, so they are waiting when you arrive.',
+    headline:'Arashiyama, tempura by the river and back to Tokyo',
+    notes:'A last morning in Kyoto with Ryan-san in the west of the city, a lighter tempura lunch on the Katsura River, Kinkaku-ji, then the 15:45 shinkansen back to Tokyo. Your evening in Tokyo is free. Ask the Imperial Hotel on the 22nd to send large cases ahead to the Okura by takkyubin, so they are waiting when you arrive.',
     stops:[
       { time:'Morning', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Arashiyama & Tenryu-ji', sub:RYAN,
@@ -758,9 +760,9 @@ var DAYS = [
         opts:[['Arashiyama Bamboo Grove','Through Tenryu-ji’s north gate','Arashiyama Bamboo Forest']] },
       { time:'12:00', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true, counter:true,
         title:'Tempura Matsu', sub:'Lunch · Tempura & kaiseki · Umezu, on the Katsura River',
-        facts:['Tempura kaiseki','4 covers','12:00'],
+        facts:['Lighter tempura tasting menu','4 covers','12:00'],
         q:'Tempura Matsu Kyoto', addr:'21-26 Umezu Onawabacho, Ukyo-ku, Kyoto 615-0925',
-        notes:'A family restaurant on the bank of the Katsura River, a short drive downstream from Arashiyama, cooking for half a century. This is tempura inside a kaiseki frame: a long seasonal course in which the frying is only one chapter, with river and sea fish, winter vegetables, inventive small dishes and remarkable vessels; cold courses have arrived in bowls carved from ice. The younger chef trained in New York kitchens and it shows in the ideas, but the roots are pure Kyoto. A fitting farewell to the city. The lunch usually runs about an hour and a half; we have asked the kitchen to keep it a little shorter so Ryan-san can fit in Kinkaku-ji before your train.',
+        notes:'A family restaurant on the bank of the Katsura River, a short drive downstream from Arashiyama, cooking for half a century. This is tempura inside a kaiseki frame: a long seasonal course in which the frying is only one chapter, with river and sea fish, winter vegetables, inventive small dishes and remarkable vessels; cold courses have arrived in bowls carved from ice. The younger chef trained in New York kitchens and it shows in the ideas, but the roots are pure Kyoto. A fitting farewell to the city. The chef agreed to serve a lighter tasting menu. Lunch remains at 12:00.',
         alert:FRAGRANCE },
       { time:'Early afternoon', type:'activity', badge:'Ryan-san', status:'ryan',
         title:'Kinkaku-ji', sub:RYAN,
@@ -773,13 +775,11 @@ var DAYS = [
       { time:'Evening', type:'hotel', badge:'Self-booked', status:'self-booked',
         title:'Back at The Okura Tokyo', sub:'Check in and freshen up',
         q:'The Okura Tokyo', addr:HOTELS.okura.addr,
-        notes:'Time to settle back in before a late dinner. Nakameguro is about 20 minutes from the Okura by taxi.' },
-      { time:'21:30', type:'restaurant', badge:'Confirmed', status:'confirmed', featured:true,
-        title:'Nakame no Teppen', sub:'Late dinner · Robatayaki izakaya · Nakameguro',
-        facts:['Robata grill','4 covers','21:30'],
-        q:'Nakame no Teppen Honten', addr:'Plage Meguro 1F, 3-9-5 Kamimeguro, Meguro-ku, Tokyo 153-0051',
-        notes:'A complete change of register for your last night: a hidden robatayaki izakaya in Nakameguro, entered by crouching through a low doorway into a dim, wood-lined room around the charcoal grill. The cooks shout orders, grill fish and skewers over the coals and pass dishes across on long paddles. Order a few things at a time and share: the sashimi platter, grilled fish, and the house uni and ikura mac and cheese are the ones people talk about. Lively, loud and a lot of fun. Izakaya menus include pork, so mention your no-pork rule as you order.',
-        alert:GRILL }
+        notes:'Time to settle back in. Nothing is booked for dinner.' },
+      { time:'Evening', type:'restaurant', badge:'Cancelled', status:'cancelled',
+        title:'Nakame no Teppen', sub:'Former dinner reservation · 21:30 · Nakameguro',
+        q:'Nakame no Teppen Honten',
+        notes:'Cancelled on 19 December. There is no dinner reservation this evening.' }
     ] },
 
   /* ── DAY 8 · Thu 24 Dec · Departure ── */
@@ -903,8 +903,7 @@ var WISHLIST = {
   ],
   planning:[
     { name:'Lunches, 19–22 December', note:'To be confirmed. Tomoko-san is planning a relaxed à la carte yakitori lunch on the 19th or 20th, around Ryan-san’s route' },
-    { name:'A quick wagyu sando', note:'One of Tokyo’s famous wagyu sando stops, fitted into Ryan-san’s route' },
-    { name:'Kichi, Kyoto', note:'Your request · Tomoko-san is checking. Dinner on 21 December is kept free for now; a meat kaiseki at 20:00 is on hold' }
+    { name:'A quick wagyu sando', note:'One of Tokyo’s famous wagyu sando stops, fitted into Ryan-san’s route' }
   ],
   prefs:[
     ['🍽️','Lighter meals','Not too much food: we ask for smaller portions or shorter menus where kitchens allow, and at any omakase you can stop whenever you like.'],
@@ -1074,7 +1073,7 @@ function renderStop(stop,di,si){
   var hasLoc=!hidden&&!!(stop.q||stop.mapsLink);
   var icon=stop.featured?'':'<span class="stop-icon">'+(ICONS[stop.type]||'📍')+'</span>';
   var dot=pending?'t-pending':'t-'+(stop.type||'restaurant');
-  var cls=pending?' is-pending':(stop.featured?' is-feature':'');
+  var cls=stop.status==='cancelled'?' is-cancelled':(pending?' is-pending':(stop.featured?' is-feature':''));
   var title=hidden?'Happy Camper selection':stop.title;
   var h='<div class="stop-item"><div class="stop-time">'+esc((stop.time||'').replace('~','')).replace('–','–<br>')+'</div>'
     +'<div class="stop-dot '+dot+'"></div>'
@@ -1099,8 +1098,8 @@ function renderStop(stop,di,si){
     var qEsc=esc(stop.q||'').replace(/'/g,'\\\'');
     h+='<div class="map-actions">'
       +'<a href="'+gm(stop.q,stop.mapsLink)+'" target="_blank" rel="noopener" class="map-btn mp" aria-label="Open '+esc(stop.title)+' in Google Maps">📍 Maps</a>'
-      +'<a href="'+nav(stop.addr||stop.q,stop.q)+'" target="_blank" rel="noopener" class="map-btn" aria-label="Directions to '+esc(stop.title)+'">🧭 Directions</a>'
-      +(JA_DIR[stop.q]?'<button type="button" class="map-btn taxi" onclick="showTaxi(\''+qEsc+'\')" aria-label="Show the taxi driver">🚕 Taxi</button>':'')
+      +(stop.status!=='cancelled'?'<a href="'+nav(stop.addr||stop.q,stop.q)+'" target="_blank" rel="noopener" class="map-btn" aria-label="Directions to '+esc(stop.title)+'">🧭 Directions</a>':'')
+      +(stop.status!=='cancelled'&&JA_DIR[stop.q]?'<button type="button" class="map-btn taxi" onclick="showTaxi(\''+qEsc+'\')" aria-label="Show the taxi driver">🚕 Taxi</button>':'')
       +(stop.addr?'<button type="button" class="map-btn" onclick="copyAddr('+di+','+si+')" aria-label="Copy address">⧉ Copy</button>':'')
       +'</div>';
   }
